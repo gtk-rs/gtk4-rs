@@ -687,6 +687,10 @@ manual_traits = ["SurfaceExtManual"]
     manual = true
     doc_trait_name = "SurfaceExtManual"
     [[object.function]]
+    name = "destroy"
+    manual = true
+    doc_trait_name = "SurfaceExtManual"
+    [[object.function]]
     name = "set_input_region"
         [[object.function.parameter]]
         name = "region"
