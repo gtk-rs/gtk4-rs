@@ -37,6 +37,15 @@ pub trait SurfaceExtManual: IsA<Surface> + 'static {
             ))
         }
     }
+
+    #[doc(alias = "gdk_surface_destroy")]
+    fn destroy(&self) {
+        unsafe {
+            // gdk_surface_destroy() unconditionally decrements the surface's
+            // reference count, so pass an owned ref to avoid a double-unref on drop.
+            ffi::gdk_surface_destroy(self.as_ref().to_glib_full());
+        }
+    }
 }
 
 impl<O: IsA<Surface>> SurfaceExtManual for O {}

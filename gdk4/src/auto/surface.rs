@@ -98,13 +98,6 @@ pub trait SurfaceExt: IsA<Surface> + 'static {
         }
     }
 
-    #[doc(alias = "gdk_surface_destroy")]
-    fn destroy(&self) {
-        unsafe {
-            ffi::gdk_surface_destroy(self.as_ref().to_glib_none().0);
-        }
-    }
-
     #[doc(alias = "gdk_surface_get_cursor")]
     #[doc(alias = "get_cursor")]
     fn cursor(&self) -> Option<Cursor> {
