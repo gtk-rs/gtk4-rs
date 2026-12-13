@@ -491,6 +491,18 @@ impl TextTagBuilder {
         }
     }
 
+    //    #[cfg(feature = "v4_26")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
+    //pub fn skip_ink(self, skip_ink: /*Ignored*/pango::SkipInk) -> Self {
+    //    Self { builder: self.builder.property("skip-ink", skip_ink), }
+    //}
+
+    pub fn skip_ink_set(self, skip_ink_set: bool) -> Self {
+        Self {
+            builder: self.builder.property("skip-ink-set", skip_ink_set),
+        }
+    }
+
     pub fn stretch(self, stretch: pango::Stretch) -> Self {
         Self {
             builder: self.builder.property("stretch", stretch),
@@ -1160,6 +1172,25 @@ pub trait TextTagExt: IsA<TextTag> + 'static {
     #[doc(alias = "size-set")]
     fn is_size_set(&self) -> bool {
         ObjectExt::property(self.as_ref(), "size-set")
+    }
+
+    //#[cfg(feature = "v4_26")]
+    //#[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
+    //#[doc(alias = "skip-ink")]
+    //fn skip_ink(&self) -> /*Ignored*/pango::SkipInk {
+    //    ObjectExt::property(self.as_ref(), "skip-ink")
+    //}
+
+    //#[cfg(feature = "v4_26")]
+    //#[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
+    //#[doc(alias = "skip-ink")]
+    //fn set_skip_ink(&self, skip_ink: /*Ignored*/pango::SkipInk) {
+    //    ObjectExt::set_property(self.as_ref(),"skip-ink", skip_ink)
+    //}
+
+    #[doc(alias = "skip-ink-set")]
+    fn skips_ink_set(&self) -> bool {
+        ObjectExt::property(self.as_ref(), "skip-ink-set")
     }
 
     fn stretch(&self) -> pango::Stretch {
@@ -3078,6 +3109,61 @@ pub trait TextTagExt: IsA<TextTag> + 'static {
                 c"notify::size-set".as_ptr(),
                 Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
                     notify_size_set_trampoline::<Self, F> as *const (),
+                )),
+                Box_::into_raw(f),
+            )
+        }
+    }
+
+    #[cfg(feature = "v4_26")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
+    #[doc(alias = "skip-ink")]
+    fn connect_skip_ink_notify<F: Fn(&Self) + 'static>(&self, f: F) -> SignalHandlerId {
+        unsafe extern "C" fn notify_skip_ink_trampoline<P: IsA<TextTag>, F: Fn(&P) + 'static>(
+            this: *mut ffi::GtkTextTag,
+            _param_spec: glib::ffi::gpointer,
+            f: glib::ffi::gpointer,
+        ) {
+            unsafe {
+                let f: &F = &*(f as *const F);
+                f(TextTag::from_glib_borrow(this).unsafe_cast_ref())
+            }
+        }
+        unsafe {
+            let f: Box_<F> = Box_::new(f);
+            connect_raw(
+                self.as_ptr() as *mut _,
+                c"notify::skip-ink".as_ptr(),
+                Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
+                    notify_skip_ink_trampoline::<Self, F> as *const (),
+                )),
+                Box_::into_raw(f),
+            )
+        }
+    }
+
+    #[doc(alias = "skip-ink-set")]
+    fn connect_skip_ink_set_notify<F: Fn(&Self) + 'static>(&self, f: F) -> SignalHandlerId {
+        unsafe extern "C" fn notify_skip_ink_set_trampoline<
+            P: IsA<TextTag>,
+            F: Fn(&P) + 'static,
+        >(
+            this: *mut ffi::GtkTextTag,
+            _param_spec: glib::ffi::gpointer,
+            f: glib::ffi::gpointer,
+        ) {
+            unsafe {
+                let f: &F = &*(f as *const F);
+                f(TextTag::from_glib_borrow(this).unsafe_cast_ref())
+            }
+        }
+        unsafe {
+            let f: Box_<F> = Box_::new(f);
+            connect_raw(
+                self.as_ptr() as *mut _,
+                c"notify::skip-ink-set".as_ptr(),
+                Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
+                    notify_skip_ink_set_trampoline::<Self, F> as *const (),
                 )),
                 Box_::into_raw(f),
             )
