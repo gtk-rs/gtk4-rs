@@ -410,6 +410,7 @@ manual = [
     "Pango.Layout",
     "Pango.Overline",
     "Pango.ShowFlags",
+    "Pango.SkipInk",
     "Pango.Stretch",
     "Pango.Style",
     "Pango.TabArray",

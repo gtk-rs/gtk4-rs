@@ -142,7 +142,7 @@ checksum = "fc652a48c352aef3ea3aed32080501cf3ef6ed5da78602a020c991775b0aff04"
 [[package]]
 name = "cairo-rs"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "bitflags",
  "cairo-sys-rs",
@@ -153,7 +153,7 @@ dependencies = [
 [[package]]
 name = "cairo-sys-rs"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "glib-sys",
  "libc",
@@ -532,7 +532,7 @@ dependencies = [
 [[package]]
 name = "gdk-pixbuf"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "gdk-pixbuf-sys",
  "gio",
@@ -543,7 +543,7 @@ dependencies = [
 [[package]]
 name = "gdk-pixbuf-sys"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "gio-sys",
  "glib-sys",
@@ -736,7 +736,7 @@ checksum = "e629b9b98ef3dd8afe6ca2bd0f89306cec16d43d907889945bc5d6687f2f13c7"
 [[package]]
 name = "gio"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "futures-channel",
  "futures-core",
@@ -752,7 +752,7 @@ dependencies = [
 [[package]]
 name = "gio-sys"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "glib-sys",
  "gobject-sys",
@@ -790,7 +790,7 @@ dependencies = [
 [[package]]
 name = "glib"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "bitflags",
  "futures-channel",
@@ -810,7 +810,7 @@ dependencies = [
 [[package]]
 name = "glib-macros"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "heck",
  "proc-macro2",
@@ -821,7 +821,7 @@ dependencies = [
 [[package]]
 name = "glib-sys"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "libc",
  "system-deps",
@@ -861,7 +861,7 @@ dependencies = [
 [[package]]
 name = "gobject-sys"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "glib-sys",
  "libc",
@@ -871,7 +871,7 @@ dependencies = [
 [[package]]
 name = "graphene-rs"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "glib",
  "graphene-sys",
@@ -880,7 +880,7 @@ dependencies = [
 [[package]]
 name = "graphene-sys"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "glib-sys",
  "libc",
@@ -1467,7 +1467,7 @@ checksum = "9f7c3e4beb33f85d45ae3e3a1792185706c8e16d043238c593331cc7cd313b50"
 [[package]]
 name = "pango"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "gio",
  "glib",
@@ -1477,7 +1477,7 @@ dependencies = [
 [[package]]
 name = "pango-sys"
 version = "0.23.0-alpha"
-source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d2b6bc20e1c53e0ee6c26be695dbdb2c5d1922bf"
+source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#aec344806629b20bd8107b2f0bb07112d594f875"
 dependencies = [
  "glib-sys",
  "gobject-sys",
