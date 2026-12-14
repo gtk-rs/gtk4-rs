@@ -27,6 +27,8 @@ wildcards = "allow"
 highlight = "all"
 skip = [
     {name = "syn", version = "2.0.119"},
+    # wayland-scanner 0.31.11 (the latest) still depends on quick-xml 0.41
+    {name = "quick-xml", version = "0.41.0"},
 ]
 
 [sources]
