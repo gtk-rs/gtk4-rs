@@ -116,7 +116,7 @@ workspace = true
 workspace = true
 
 [build-dependencies]
-system-deps = "9"
+system-deps = "10"
 pkg-config = "0.3.33"
 
 [dev-dependencies]
