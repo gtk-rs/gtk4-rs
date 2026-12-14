@@ -491,11 +491,13 @@ impl TextTagBuilder {
         }
     }
 
-    //    #[cfg(feature = "v4_26")]
+    #[cfg(feature = "v4_26")]
     #[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
-    //pub fn skip_ink(self, skip_ink: /*Ignored*/pango::SkipInk) -> Self {
-    //    Self { builder: self.builder.property("skip-ink", skip_ink), }
-    //}
+    pub fn skip_ink(self, skip_ink: pango::SkipInk) -> Self {
+        Self {
+            builder: self.builder.property("skip-ink", skip_ink),
+        }
+    }
 
     pub fn skip_ink_set(self, skip_ink_set: bool) -> Self {
         Self {
@@ -1174,19 +1176,19 @@ pub trait TextTagExt: IsA<TextTag> + 'static {
         ObjectExt::property(self.as_ref(), "size-set")
     }
 
-    //#[cfg(feature = "v4_26")]
-    //#[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
-    //#[doc(alias = "skip-ink")]
-    //fn skip_ink(&self) -> /*Ignored*/pango::SkipInk {
-    //    ObjectExt::property(self.as_ref(), "skip-ink")
-    //}
+    #[cfg(feature = "v4_26")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
+    #[doc(alias = "skip-ink")]
+    fn skip_ink(&self) -> pango::SkipInk {
+        ObjectExt::property(self.as_ref(), "skip-ink")
+    }
 
-    //#[cfg(feature = "v4_26")]
-    //#[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
-    //#[doc(alias = "skip-ink")]
-    //fn set_skip_ink(&self, skip_ink: /*Ignored*/pango::SkipInk) {
-    //    ObjectExt::set_property(self.as_ref(),"skip-ink", skip_ink)
-    //}
+    #[cfg(feature = "v4_26")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
+    #[doc(alias = "skip-ink")]
+    fn set_skip_ink(&self, skip_ink: pango::SkipInk) {
+        ObjectExt::set_property(self.as_ref(), "skip-ink", skip_ink)
+    }
 
     #[doc(alias = "skip-ink-set")]
     fn skips_ink_set(&self) -> bool {
