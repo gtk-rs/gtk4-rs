@@ -526,21 +526,17 @@ unsafe extern "C" fn accessible_text_get_default_attributes<T: AccessibleTextImp
 
         let attrs = imp.default_attributes();
 
-        if attrs.is_empty() {
-            *attribute_names = std::ptr::null_mut();
-            *attribute_values = std::ptr::null_mut();
-        } else {
-            let mut c_names = glib::StrV::with_capacity(attrs.len());
-            let mut c_values = glib::StrV::with_capacity(attrs.len());
+        // GTK expects NULL-terminated arrays, even if there are no attributes
+        let mut c_names = glib::StrV::with_capacity(attrs.len());
+        let mut c_values = glib::StrV::with_capacity(attrs.len());
 
-            for (name, value) in attrs {
-                c_names.push(name);
-                c_values.push(value);
-            }
-
-            *attribute_names = c_names.into_glib_ptr();
-            *attribute_values = c_values.into_glib_ptr();
+        for (name, value) in attrs {
+            c_names.push(name);
+            c_values.push(value);
         }
+
+        *attribute_names = c_names.into_glib_ptr();
+        *attribute_values = c_values.into_glib_ptr();
     }
 }
 
@@ -692,6 +688,65 @@ mod test {
 
         impl TextViewImpl for TestTextView {}
         impl TestTextView {}
+    }
+
+    mod imp_no_default_attributes {
+        use super::*;
+
+        #[derive(Default)]
+        pub struct TestNoDefaultAttributes {}
+
+        #[glib::object_subclass]
+        impl ObjectSubclass for TestNoDefaultAttributes {
+            const NAME: &'static str = "TestNoDefaultAttributes";
+            type Type = super::TestNoDefaultAttributes;
+            type ParentType = crate::TextView;
+            type Interfaces = (crate::AccessibleText,);
+        }
+
+        impl ObjectImpl for TestNoDefaultAttributes {}
+        impl WidgetImpl for TestNoDefaultAttributes {}
+        impl TextViewImpl for TestNoDefaultAttributes {}
+        impl AccessibleTextImpl for TestNoDefaultAttributes {
+            fn default_attributes(&self) -> Vec<(glib::GString, glib::GString)> {
+                Vec::new()
+            }
+        }
+    }
+
+    glib::wrapper! {
+        pub struct TestNoDefaultAttributes(ObjectSubclass<imp_no_default_attributes::TestNoDefaultAttributes>)
+        @extends crate::Widget, crate::TextView,
+        @implements crate::Accessible, crate::AccessibleText, crate::Buildable, crate::ConstraintTarget, crate::Scrollable;
+    }
+
+    #[crate::test]
+    fn test_accessible_text_no_default_attributes() {
+        use glib::translate::ToGlibPtr;
+
+        let text: TestNoDefaultAttributes = glib::Object::new();
+        let iface = text.interface::<crate::AccessibleText>().unwrap();
+        let iface: &crate::ffi::GtkAccessibleTextInterface = iface.as_ref();
+        let func = iface.get_default_attributes.unwrap();
+
+        let mut attribute_names = std::ptr::null_mut();
+        let mut attribute_values = std::ptr::null_mut();
+        unsafe {
+            func(
+                text.upcast_ref::<crate::AccessibleText>().to_glib_none().0,
+                &mut attribute_names,
+                &mut attribute_values,
+            );
+
+            // GTK reads both as NULL-terminated arrays
+            assert!(!attribute_names.is_null());
+            assert!(!attribute_values.is_null());
+            assert!((*attribute_names).is_null());
+            assert!((*attribute_values).is_null());
+
+            glib::ffi::g_strfreev(attribute_names);
+            glib::ffi::g_strfreev(attribute_values);
+        }
     }
 
     glib::wrapper! {
