@@ -16,7 +16,9 @@ impl Transform {
                     &mut out_transform,
                 ));
                 if ret {
-                    Ok(from_glib_full(out_transform))
+                    // NULL is the identity transform, e.g. for "none".
+                    let res: Option<Self> = from_glib_full(out_transform);
+                    Ok(res.unwrap_or_default())
                 } else {
                     Err(glib::bool_error!("Can't parse Transform"))
                 }
