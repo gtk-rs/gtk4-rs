@@ -152,6 +152,8 @@ pub struct ParamSpecExpressionBuilder<'a> {
     nick: Option<&'a str>,
     blurb: Option<&'a str>,
     flags: glib::ParamFlags,
+    #[allow(clippy::type_complexity)]
+    build_hooks: Vec<Box<dyn FnOnce(&ParamSpec)>>,
 }
 
 impl<'a> ParamSpecBuilderExt<'a> for ParamSpecExpressionBuilder<'a> {
@@ -178,6 +180,12 @@ impl<'a> ParamSpecBuilderExt<'a> for ParamSpecExpressionBuilder<'a> {
     fn current_flags(&self) -> glib::ParamFlags {
         self.flags
     }
+
+    // rustdoc-stripper-ignore-next
+    /// Implementation detail.
+    fn add_build_hook(&mut self, hook: impl FnOnce(&ParamSpec) + 'static) {
+        self.build_hooks.push(Box::new(hook));
+    }
 }
 
 impl<'a> ParamSpecExpressionBuilder<'a> {
@@ -193,7 +201,11 @@ impl<'a> ParamSpecExpressionBuilder<'a> {
     // rustdoc-stripper-ignore-next
     /// Build the [`ParamSpecExpression`].
     pub fn build(self) -> ParamSpec {
-        ParamSpecExpression::new(self.name, self.nick, self.blurb, self.flags)
+        let pspec = ParamSpecExpression::new(self.name, self.nick, self.blurb, self.flags);
+        for hook in self.build_hooks {
+            hook(&pspec);
+        }
+        pspec
     }
 }
 
