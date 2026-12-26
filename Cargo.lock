@@ -157,7 +157,7 @@ source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d7a2ce76273e97c0
 dependencies = [
  "glib-sys",
  "libc",
- "system-deps",
+ "system-deps 9.0.1",
 ]
 
 [[package]]
@@ -549,7 +549,7 @@ dependencies = [
  "glib-sys",
  "gobject-sys",
  "libc",
- "system-deps",
+ "system-deps 9.0.1",
 ]
 
 [[package]]
@@ -588,7 +588,7 @@ dependencies = [
  "glib-sys",
  "libc",
  "shell-words",
- "system-deps",
+ "system-deps 10.0.0",
  "tempfile",
 ]
 
@@ -605,7 +605,7 @@ dependencies = [
  "pango-sys",
  "pkg-config",
  "shell-words",
- "system-deps",
+ "system-deps 10.0.0",
  "tempfile",
 ]
 
@@ -632,7 +632,7 @@ dependencies = [
  "glib-sys",
  "libc",
  "shell-words",
- "system-deps",
+ "system-deps 10.0.0",
  "tempfile",
 ]
 
@@ -660,7 +660,7 @@ dependencies = [
  "glib-sys",
  "libc",
  "shell-words",
- "system-deps",
+ "system-deps 10.0.0",
  "tempfile",
 ]
 
@@ -686,7 +686,7 @@ dependencies = [
  "glib-sys",
  "libc",
  "shell-words",
- "system-deps",
+ "system-deps 10.0.0",
  "tempfile",
 ]
 
@@ -757,7 +757,7 @@ dependencies = [
  "glib-sys",
  "gobject-sys",
  "libc",
- "system-deps",
+ "system-deps 9.0.1",
  "windows-sys 0.61.2",
 ]
 
@@ -824,7 +824,7 @@ version = "0.23.0-alpha"
 source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d7a2ce76273e97c03ebd105f3319d57e289bc071"
 dependencies = [
  "libc",
- "system-deps",
+ "system-deps 9.0.1",
 ]
 
 [[package]]
@@ -865,7 +865,7 @@ source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d7a2ce76273e97c0
 dependencies = [
  "glib-sys",
  "libc",
- "system-deps",
+ "system-deps 9.0.1",
 ]
 
 [[package]]
@@ -884,7 +884,7 @@ source = "git+https://github.com/gtk-rs/gtk-rs-core?branch=main#d7a2ce76273e97c0
 dependencies = [
  "glib-sys",
  "libc",
- "system-deps",
+ "system-deps 9.0.1",
 ]
 
 [[package]]
@@ -913,7 +913,7 @@ dependencies = [
  "libc",
  "pango-sys",
  "shell-words",
- "system-deps",
+ "system-deps 10.0.0",
  "tempfile",
 ]
 
@@ -985,7 +985,7 @@ dependencies = [
  "libc",
  "pango-sys",
  "shell-words",
- "system-deps",
+ "system-deps 10.0.0",
  "tempfile",
 ]
 
@@ -1482,7 +1482,7 @@ dependencies = [
  "glib-sys",
  "gobject-sys",
  "libc",
- "system-deps",
+ "system-deps 9.0.1",
 ]
 
 [[package]]
@@ -2050,6 +2050,19 @@ name = "system-deps"
 version = "9.0.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "db551ad38aac61d5e0343e0eeeb0163be3115c4e23b6a025959570ee0c03c67d"
+dependencies = [
+ "cfg-expr",
+ "heck",
+ "pkg-config",
+ "toml",
+ "version-compare",
+]
+
+[[package]]
+name = "system-deps"
+version = "10.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3974f72a9ffbcd74f65488dca4296bf2bc1b41246e7531201a3ce046de6a539c"
 dependencies = [
  "cfg-expr",
  "heck",
