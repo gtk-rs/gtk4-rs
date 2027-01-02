@@ -39,6 +39,14 @@ impl SvgWidget {
         unsafe { from_glib_full(ffi::gtk_svg_widget_get_stylesheet(self.to_glib_none().0)) }
     }
 
+    #[cfg(feature = "v4_26")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
+    #[doc(alias = "gtk_svg_widget_get_view")]
+    #[doc(alias = "get_view")]
+    pub fn view(&self) -> glib::GString {
+        unsafe { from_glib_none(ffi::gtk_svg_widget_get_view(self.to_glib_none().0)) }
+    }
+
     #[doc(alias = "gtk_svg_widget_load_from_bytes")]
     pub fn load_from_bytes(&self, bytes: &glib::Bytes) {
         unsafe {
@@ -59,6 +67,16 @@ impl SvgWidget {
     pub fn set_stylesheet(&self, bytes: Option<&glib::Bytes>) {
         unsafe {
             ffi::gtk_svg_widget_set_stylesheet(self.to_glib_none().0, bytes.to_glib_none().0);
+        }
+    }
+
+    #[cfg(feature = "v4_26")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
+    #[doc(alias = "gtk_svg_widget_set_view")]
+    #[doc(alias = "view")]
+    pub fn set_view(&self, view: Option<&str>) {
+        unsafe {
+            ffi::gtk_svg_widget_set_view(self.to_glib_none().0, view.to_glib_none().0);
         }
     }
 
@@ -252,6 +270,33 @@ impl SvgWidget {
                 c"notify::svg".as_ptr(),
                 Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
                     notify_svg_trampoline::<F> as *const (),
+                )),
+                Box_::into_raw(f),
+            )
+        }
+    }
+
+    #[cfg(feature = "v4_26")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
+    #[doc(alias = "view")]
+    pub fn connect_view_notify<F: Fn(&Self) + 'static>(&self, f: F) -> SignalHandlerId {
+        unsafe extern "C" fn notify_view_trampoline<F: Fn(&SvgWidget) + 'static>(
+            this: *mut ffi::GtkSvgWidget,
+            _param_spec: glib::ffi::gpointer,
+            f: glib::ffi::gpointer,
+        ) {
+            unsafe {
+                let f: &F = &*(f as *const F);
+                f(&from_glib_borrow(this))
+            }
+        }
+        unsafe {
+            let f: Box_<F> = Box_::new(f);
+            connect_raw(
+                self.as_ptr() as *mut _,
+                c"notify::view".as_ptr(),
+                Some(std::mem::transmute::<*const (), unsafe extern "C" fn()>(
+                    notify_view_trampoline::<F> as *const (),
                 )),
                 Box_::into_raw(f),
             )

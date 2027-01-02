@@ -1158,6 +1158,9 @@ pub const GTK_DEBUG_SVG_ERRORS: GtkDebugFlags = 16777216;
 #[cfg(feature = "v4_26")]
 #[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
 pub const GTK_DEBUG_SVG_CONTINUOUS: GtkDebugFlags = 33554432;
+#[cfg(feature = "v4_26")]
+#[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
+pub const GTK_DEBUG_SVG_UNLIMITED: GtkDebugFlags = 67108864;
 
 pub type GtkDialogFlags = c_uint;
 pub const GTK_DIALOG_MODAL: GtkDialogFlags = 1;
@@ -19356,6 +19359,9 @@ unsafe extern "C" {
     #[cfg(feature = "v4_24")]
     #[cfg_attr(docsrs, doc(cfg(feature = "v4_24")))]
     pub fn gtk_svg_widget_get_stylesheet(self_: *mut GtkSvgWidget) -> *mut glib::GBytes;
+    #[cfg(feature = "v4_26")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
+    pub fn gtk_svg_widget_get_view(self_: *mut GtkSvgWidget) -> *const c_char;
     #[cfg(feature = "v4_24")]
     #[cfg_attr(docsrs, doc(cfg(feature = "v4_24")))]
     pub fn gtk_svg_widget_load_from_bytes(self_: *mut GtkSvgWidget, bytes: *mut glib::GBytes);
@@ -19365,6 +19371,9 @@ unsafe extern "C" {
     #[cfg(feature = "v4_24")]
     #[cfg_attr(docsrs, doc(cfg(feature = "v4_24")))]
     pub fn gtk_svg_widget_set_stylesheet(self_: *mut GtkSvgWidget, bytes: *mut glib::GBytes);
+    #[cfg(feature = "v4_26")]
+    #[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
+    pub fn gtk_svg_widget_set_view(self_: *mut GtkSvgWidget, view: *const c_char);
 
     //=========================================================================
     // GtkSwitch
