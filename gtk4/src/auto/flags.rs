@@ -358,6 +358,10 @@ bitflags! {
         #[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
         #[doc(alias = "GTK_DEBUG_SVG_CONTINUOUS")]
         const SVG_CONTINUOUS = ffi::GTK_DEBUG_SVG_CONTINUOUS as _;
+        #[cfg(feature = "v4_26")]
+        #[cfg_attr(docsrs, doc(cfg(feature = "v4_26")))]
+        #[doc(alias = "GTK_DEBUG_SVG_UNLIMITED")]
+        const SVG_UNLIMITED = ffi::GTK_DEBUG_SVG_UNLIMITED as _;
     }
 }
 
