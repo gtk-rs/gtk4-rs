@@ -255,9 +255,6 @@ pub union GskPathPoint_u1 {
 impl ::std::fmt::Debug for GskPathPoint_u1 {
     fn fmt(&self, f: &mut ::std::fmt::Formatter) -> ::std::fmt::Result {
         f.debug_struct(&format!("GskPathPoint_u1 @ {self:p}"))
-            .field("s1", unsafe { &self.s1 })
-            .field("padding", unsafe { &self.padding })
-            .field("alignment", unsafe { &self.alignment })
             .finish()
     }
 }
