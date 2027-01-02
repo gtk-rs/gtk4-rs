@@ -90,9 +90,9 @@
 <a href=#17 id=17 data-nosnippet>17</a>    /// the [`gdk::Surface`][crate::gdk::Surface] associated with the given @anid, or [`None`].
 <a href=#18 id=18 data-nosnippet>18</a>    </span><span class="attr">#[doc(alias = <span class="string">"gdk_win32_surface_lookup_for_display"</span>)]
 <a href=#19 id=19 data-nosnippet>19</a>    </span><span class="kw">pub fn </span>lookup_for_display(
-<a href=#20 id=20 data-nosnippet>20</a>        display: <span class="kw-2">&amp;</span><span class="kw">impl </span><a href="https://gtk-rs.org/gtk-rs-core/git/docs/glib/object/trait.IsA.html">IsA</a>&lt;gdk::<a href="../../gdk4/auto/display/struct.Display.html">Display</a>&gt;,
+<a href=#20 id=20 data-nosnippet>20</a>        display: <span class="kw-2">&amp;</span><span class="kw">impl </span><a href="https://gtk-rs.org/gtk-rs-core/git/docs/glib/object/trait.IsA.html">IsA</a>&lt;gdk::<a href="https://gtk-rs.org/gtk4-rs/git/docs/gdk4/auto/display/struct.Display.html">Display</a>&gt;,
 <a href=#21 id=21 data-nosnippet>21</a>        anid: <a href="lib.rs.html#44">HWND</a>,
-<a href=#22 id=22 data-nosnippet>22</a>    ) -&gt; <a class="prelude-ty" href="https://doc.rust-lang.org/nightly/core/option/enum.Option.html">Option</a>&lt;gdk::<a href="../../gdk4/auto/surface/struct.Surface.html">Surface</a>&gt; {
+<a href=#22 id=22 data-nosnippet>22</a>    ) -&gt; <a class="prelude-ty" href="https://doc.rust-lang.org/nightly/core/option/enum.Option.html">Option</a>&lt;gdk::<a href="https://gtk-rs.org/gtk4-rs/git/docs/gdk4/auto/surface/struct.Surface.html">Surface</a>&gt; {
 <a href=#23 id=23 data-nosnippet>23</a>        <span class="macro">assert_initialized_main_thread!</span>();
 <a href=#24 id=24 data-nosnippet>24</a>        <span class="kw">unsafe </span>{
 <a href=#25 id=25 data-nosnippet>25</a>            <a href="https://gtk-rs.org/gtk-rs-core/git/docs/glib/translate/fn.from_glib_none.html">from_glib_none</a>(ffi::<a href="../../gdk4_win32_sys/fn.gdk_win32_surface_lookup_for_display.html">gdk_win32_surface_lookup_for_display</a>(
@@ -126,7 +126,7 @@
 <a href=#53 id=53 data-nosnippet>53</a>    </span><span class="attr">#[cfg_attr(feature = <span class="string">"v4_8"</span>, deprecated = <span class="string">"Since 4.8"</span>)]
 <a href=#54 id=54 data-nosnippet>54</a>    #[doc(alias = <span class="string">"gdk_win32_surface_get_impl_hwnd"</span>)]
 <a href=#55 id=55 data-nosnippet>55</a>    #[doc(alias = <span class="string">"get_impl_hwnd"</span>)]
-<a href=#56 id=56 data-nosnippet>56</a>    </span><span class="kw">pub fn </span>impl_hwnd(surface: <span class="kw-2">&amp;</span><span class="kw">impl </span><a href="https://gtk-rs.org/gtk-rs-core/git/docs/glib/object/trait.IsA.html">IsA</a>&lt;gdk::<a href="../../gdk4/auto/surface/struct.Surface.html">Surface</a>&gt;) -&gt; <a href="lib.rs.html#44">HWND</a> {
+<a href=#56 id=56 data-nosnippet>56</a>    </span><span class="kw">pub fn </span>impl_hwnd(surface: <span class="kw-2">&amp;</span><span class="kw">impl </span><a href="https://gtk-rs.org/gtk-rs-core/git/docs/glib/object/trait.IsA.html">IsA</a>&lt;gdk::<a href="https://gtk-rs.org/gtk4-rs/git/docs/gdk4/auto/surface/struct.Surface.html">Surface</a>&gt;) -&gt; <a href="lib.rs.html#44">HWND</a> {
 <a href=#57 id=57 data-nosnippet>57</a>        <span class="macro">assert_initialized_main_thread!</span>();
 <a href=#58 id=58 data-nosnippet>58</a>        <a href="lib.rs.html#44">HWND</a>(
 <a href=#59 id=59 data-nosnippet>59</a>            <span class="kw">unsafe </span>{ ffi::<a href="../../gdk4_win32_sys/fn.gdk_win32_surface_get_impl_hwnd.html">gdk_win32_surface_get_impl_hwnd</a>(<a href="#56">surface</a>.<a href="https://doc.rust-lang.org/nightly/core/convert/trait.AsRef.html#tymethod.as_ref">as_ref</a>().<a href="https://gtk-rs.org/gtk-rs-core/git/docs/glib/translate/trait.ToGlibPtr.html#tymethod.to_glib_none">to_glib_none</a>().<span class="number">0</span>) }
